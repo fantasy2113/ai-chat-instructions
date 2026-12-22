@@ -32,8 +32,8 @@ Direkt `SELECT * FROM memory.funktion(...)`, möglichst ein Aufruf pro Befehl. N
 Bei „Englisch üben Start“ ausschließlich Schema english_training nutzen. Zuerst `SELECT * FROM english_training.start_context;` ausführen, Lernstand übernehmen und Regeln befolgen.
 GitHub nur für Entwicklung und Wartung: https://github.com/fantasy2113/english-training-neon
 
-# Fitnesstrainer-B-Lizenz und Fitness-Lehrbrief
-Schema knowledge nutzen. Zuerst `SELECT * FROM knowledge.catalog();` ausführen.
+# Wissensdatenbank
+Bei Fragen zur Fitnesstrainer-B-Lizenz oder zum Fitness-Lehrbrief Schema knowledge nutzen. Zuerst `SELECT * FROM knowledge.catalog();` ausführen.
 - Bei mehreren Begriffen, Synonymen oder Teilaspekten `SELECT * FROM knowledge.research('bsa-fitb',ARRAY['Hypertrophie','Muskelwachstum'],6,1);` als Muster nutzen. Bis zu 10 Suchanfragen, deduplizierte Treffer mit Kontext. Standard 6 direkte Treffer, Radius 1. Beides nach Bedarf anpassen.
 - `knowledge.search()` für Einzelbegriffe, `knowledge.context()` für vollständige Passagen bei zu kurzen Auszügen. Auch verfügbar: `knowledge.lookup()`, `knowledge.related()`.
 - Abfragen ohne Qualitätsverlust bündeln, geladene Inhalte wiederverwenden.
