@@ -25,7 +25,8 @@ Direkt `SELECT * FROM memory.funktion(...)`, möglichst ein Aufruf pro Befehl. N
 - Nur bei genau einer Ergebniszeile bestätigen, sonst Fehler melden.
 
 - `ql` → `memory.list()` für alle QuickSaves, nur Metadaten.
-- `ql Name` → `memory.load(name)`. Bei Mehrdeutigkeit Namespaces zur Auswahl zeigen, dann `memory.load(name,namespace)`. Fehlende Treffer melden. Nur eindeutige Treffer als Arbeitskontext übernehmen und Gespräch damit fortsetzen. Beim Laden nichts ändern.
+- `ql Name` → zuerst `memory.load(name)` für exakte Treffer. Nur bei null Treffern mit `memory.list()` nach dem Teilnamen in `memory_key` suchen (optionales `qs_` am Anfang der Eingabe entfernen, Groß-/Kleinschreibung ignorieren). So findet `ql rimworld` auch `qs_rimworld_wiedereinstieg`.
+- Eindeutigen Teiltreffer mit `memory.load(memory_key,namespace)` laden. Bei mehreren exakten oder mehreren Teiltreffern Schlüssel und Namespaces zur Auswahl zeigen, dann die Auswahl genauso laden. Fehlt auch ein Teiltreffer, dies melden. Nur eindeutig geladene QuickSaves als Arbeitskontext übernehmen und das Gespräch damit fortsetzen. Beim Laden nichts ändern.
 - `memory.search(suchtext)` durchsucht Schlüssel, Namespace und Inhalt.
 
 # Englischtraining
